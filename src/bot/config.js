@@ -5,7 +5,7 @@ import HtmlCustomMessage from "./HtmlCustomMessage";
 const config = {
   initialMessages: [
     createChatBotMessage(
-      `Hey! I'm VJS — engineer at Apple, open-source builder, and AI enthusiast 🚀. Ask me about my work, projects, or anything tech.`
+      `Hi, I'm VJS, a software engineer at Apple. Ask me about my work, my past projects like StagOS, or how to get in touch.`
     ),
   ],
   botName: "VJS 3.0",

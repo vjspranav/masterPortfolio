@@ -24,7 +24,7 @@ const greeting = {
   nickname: "vjspranav",
   // and loves to teach
   subTitle:
-    "I'm deeply passionate about Free and Open Source Software (FOSS) and dedicated to crafting FOSS solutions, including StagOS, my Android-based OS. I'm eager to share my knowledge and empower others in the FOSS and open-source community.",
+    "Software engineer at Apple, building production services and the AI tooling my team relies on. Before that, I spent six years building StagOS, an open-source Android OS used by 100,000+ people, and I still love open source and sharing what I learn.",
   resumeLink: "https://vjspranav.dev/Resume.pdf",
   portfolio_repository: "https://github.com/vjspranav/masterPortfolio",
   githubProfile: "https://github.com/vjspranav",
@@ -75,9 +75,9 @@ const skills = {
       title: "StagOS",
       fileName: "StagImg",
       skills: [
-        "⚡ Founder and lead developer of StagOS",
-        "⚡ A custom Android-based OS made from scratch",
-        "⚡ With over 100,000+ downloads",
+        "⚡ Co-founded and led StagOS from 2018 to 2024",
+        "⚡ A custom Android OS built on AOSP, shipped to 14+ devices",
+        "⚡ 100,000+ downloads and a team of 13 maintainers",
       ],
       softwareSkills: [
         {
@@ -348,14 +348,14 @@ const experience = {
       title: "Work",
       experiences: [
         {
-          title: "Software Development Engineer",
+          title: "Software Engineer, ICT 3",
           company: "Apple",
           company_url: "https://www.apple.com/",
           logo_path: "apple_logo.png",
           duration: "July 2024 - Present",
           location: "Hyderabad, India",
           description:
-            "I am part of the Apple IS&T team specifically thr Global Business Intelligence team. I work on developing and maintaining the internal tools and services used by Apple employees worldwide.",
+            "I own a quote decisioning service that calculates delivery quotes for 200K+ products, shipping features end to end from design to production. I improved code health on a critical service (24% smaller footprint, unit test coverage from 0% to 85%), built the first AI-powered Keynote generator that was adopted org-wide, and mentor interns and junior engineers while driving team-wide AI tooling adoption. Promoted to ICT 3 in Oct 2026.",
         },
       ],
     },

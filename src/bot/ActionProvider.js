@@ -3,6 +3,10 @@ import axios from "axios";
 import { Remarkable } from "remarkable";
 import DOMPurify from "dompurify";
 
+const CHAT_API_URL =
+  process.env.REACT_APP_CHAT_API_URL ||
+  "https://o4o85dyht7.execute-api.ap-south-1.amazonaws.com/default/vjsdev-chat";
+
 const ActionProvider = ({
   createChatBotMessage,
   setState,
@@ -30,12 +34,11 @@ const ActionProvider = ({
     }
   };
 
-  const sendRequest = (conversationContext, retries = 3) => {
+  // The backend already falls back across models, so retry only once here
+  // to avoid burning free-tier quota on repeated failures.
+  const sendRequest = (conversationContext, retries = 1) => {
     axios
-      .post(
-        "https://o4o85dyht7.execute-api.ap-south-1.amazonaws.com/default/vjsdev-chat",
-        { conversationContext }
-      )
+      .post(CHAT_API_URL, { conversationContext })
       .then((response) => {
         // console.log("conversationContext", conversationContext);
         // console.log("Response from the API", response.data);
