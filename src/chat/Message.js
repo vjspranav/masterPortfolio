@@ -13,6 +13,10 @@ DOMPurify.addHook("afterSanitizeAttributes", (node) => {
   }
 });
 
+const COPY_ICONS =
+  '<svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.2A1.8 1.8 0 0 0 8.7 1.5H4.3A1.8 1.8 0 0 0 2.5 3.3v4.4a1.8 1.8 0 0 0 1.8 1.8h.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>' +
+  '<svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 
 // Turns every email address (plain text or mailto link) into a pill with
@@ -24,6 +28,7 @@ function decorateEmails(html) {
   tpl.innerHTML = html;
   const root = tpl.content;
 
+  // Inline email link + a small copy icon (icon swaps to a check when copied).
   const pill = (email) => {
     const wrap = document.createElement("span");
     wrap.className = "vjs-email";
@@ -37,7 +42,8 @@ function decorateEmails(html) {
     copy.className = "vjs-email-copy";
     copy.setAttribute("data-copy", email);
     copy.setAttribute("aria-label", `Copy ${email}`);
-    copy.textContent = "Copy";
+    copy.setAttribute("title", "Copy email");
+    copy.innerHTML = COPY_ICONS; // static markup, no user data
     wrap.appendChild(a);
     wrap.appendChild(copy);
     return wrap;
@@ -119,11 +125,14 @@ function onBubbleClick(e) {
   if (!btn) return;
   const email = btn.getAttribute("data-copy");
   copyText(email).then(() => {
-    btn.textContent = "Copied";
     btn.classList.add("is-done");
-    setTimeout(() => {
-      btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copied");
+    btn.setAttribute("title", "Copied");
+    clearTimeout(btn._vjsTimer);
+    btn._vjsTimer = setTimeout(() => {
       btn.classList.remove("is-done");
+      btn.setAttribute("aria-label", `Copy ${email}`);
+      btn.setAttribute("title", "Copy email");
     }, 1600);
   });
 }

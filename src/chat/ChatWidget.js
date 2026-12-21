@@ -75,8 +75,9 @@ export default function ChatWidget() {
 
   const openChat = () => {
     setMounted(true);
-    // next frame so the opening transition runs
-    requestAnimationFrame(() => setOpen(true));
+    // Two frames: let the closed state paint first, so the transition always runs
+    // instead of occasionally jumping straight to open.
+    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
   };
   const closeChat = useCallback(() => {
     setOpen(false);
@@ -164,12 +165,8 @@ export default function ChatWidget() {
         aria-controls="vjs-chat-panel"
         aria-label={open ? "Close chat" : "Chat with VJS"}
       >
-        <span className="vjs-launcher-avatar">
-          <img src={AVATAR} alt="" />
-        </span>
-        <span className="vjs-launcher-label">
-          {open ? "Close" : "Ask me anything"}
-        </span>
+        <img className="vjs-launcher-icon" src={AVATAR} alt="" />
+        <span className="vjs-launcher-label">Talk to Me</span>
       </button>
 
       {mounted && (
