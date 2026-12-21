@@ -1,0 +1,727 @@
+/* Chat widget for vjspranav.dev, using the site's blue theme (src/theme.js). */
+
+.vjs-launcher,
+.vjs-panel {
+  --vjs-ink: #001c55;
+  --vjs-signal: #0e6ba8;
+  --vjs-deep: #0a2472;
+  --vjs-mist: #edf9fe;
+  --vjs-sky: #a6e1fa;
+  --vjs-paper: #ffffff;
+  --vjs-muted: #5b6b8c;
+  --vjs-line: rgba(0, 28, 85, 0.1);
+  --vjs-ease: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  font-family: "Google Sans Regular", BlinkMacSystemFont, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  color: var(--vjs-ink);
+}
+
+/* ── Launcher ─────────────────────────────────────────────────────────── */
+
+.vjs-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vjs-deep);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(10, 36, 114, 0.6);
+  transition: transform 0.25s var(--vjs-ease), background 0.2s ease;
+}
+.vjs-launcher:hover {
+  transform: translateY(-2px);
+  background: var(--vjs-signal);
+}
+.vjs-launcher:active {
+  transform: scale(0.96);
+}
+.vjs-launcher:focus-visible {
+  outline: 3px solid var(--vjs-sky);
+  outline-offset: 3px;
+}
+
+.vjs-launcher-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.vjs-launcher-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a single soft ring that invites the first click, then stops once opened */
+.vjs-launcher:not(.is-open) .vjs-launcher-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--vjs-sky);
+  animation: vjs-ring 2.4s ease-out 1s 3;
+  opacity: 0;
+}
+@keyframes vjs-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.vjs-launcher-label {
+  font-family: "Google Sans Medium", inherit;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+/* ── Panel ────────────────────────────────────────────────────────────── */
+
+.vjs-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 1000;
+  width: 400px;
+  height: min(620px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  background: var(--vjs-mist);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -20px rgba(0, 28, 85, 0.45), 0 0 0 1px var(--vjs-line);
+  transform-origin: calc(100% - 40px) calc(100% + 40px);
+  transform: translateY(12px) scale(0.6);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.32s var(--vjs-ease), opacity 0.2s ease,
+    visibility 0s linear 0.32s;
+}
+.vjs-panel.is-open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.38s var(--vjs-ease), opacity 0.18s ease, visibility 0s;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+
+.vjs-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  background: var(--vjs-deep);
+  color: #fff;
+}
+.vjs-header-avatar {
+  position: relative;
+  flex: none;
+}
+.vjs-header-avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+}
+.vjs-online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 2px var(--vjs-deep);
+}
+.vjs-header-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vjs-header-name {
+  font-family: "Google Sans Medium", inherit;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.vjs-header-sub {
+  font-size: 12.5px;
+  opacity: 0.75;
+  line-height: 1.4;
+  transition: opacity 0.2s;
+}
+
+.vjs-icon-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: background 0.15s, opacity 0.15s, transform 0.2s var(--vjs-ease);
+}
+.vjs-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.vjs-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+.vjs-icon-btn:active {
+  transform: scale(0.9);
+}
+.vjs-icon-btn:focus-visible {
+  outline: 2px solid var(--vjs-sky);
+  outline-offset: 1px;
+}
+
+/* ── Message list ─────────────────────────────────────────────────────── */
+
+.vjs-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+.vjs-list::-webkit-scrollbar {
+  width: 6px;
+}
+.vjs-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 28, 85, 0.15);
+  border-radius: 3px;
+}
+
+.vjs-row {
+  display: flex;
+  flex-direction: column;
+  animation: vjs-rise 0.28s var(--vjs-ease) both;
+}
+.vjs-row-user {
+  align-items: flex-end;
+}
+.vjs-row-bot {
+  align-items: flex-start;
+}
+@keyframes vjs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vjs-bubble {
+  max-width: 86%;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.vjs-bubble-user {
+  background: var(--vjs-signal);
+  color: #fff;
+  border-radius: 18px 18px 6px 18px;
+  white-space: pre-wrap;
+}
+.vjs-bubble-bot {
+  background: var(--vjs-paper);
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: 0 1px 0 var(--vjs-line);
+}
+.vjs-bubble-error {
+  background: #fff6f5;
+  color: #7a1f14;
+}
+
+/* Markdown inside bot bubbles */
+.vjs-md p {
+  margin: 0 0 8px;
+}
+.vjs-md p:last-child {
+  margin-bottom: 0;
+}
+.vjs-md ul,
+.vjs-md ol {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+.vjs-md li {
+  margin: 2px 0;
+}
+.vjs-md li::marker {
+  color: var(--vjs-signal);
+}
+.vjs-md strong {
+  font-family: "Google Sans Medium", inherit;
+  font-weight: normal;
+}
+.vjs-md a {
+  color: var(--vjs-signal);
+  text-decoration: none;
+  background-image: linear-gradient(var(--vjs-sky), var(--vjs-sky));
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.2s ease, color 0.2s;
+}
+.vjs-md a:hover {
+  color: var(--vjs-deep);
+  background-size: 100% 100%;
+}
+.vjs-md code {
+  font-size: 13px;
+  background: var(--vjs-mist);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.vjs-md + .vjs-block,
+.vjs-block + .vjs-md {
+  margin-top: 10px;
+}
+
+/* Email pill: address opens the mail app, button copies it */
+.vjs-email {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: baseline;
+  margin: 1px 0;
+  border-radius: 999px;
+  background: var(--vjs-mist);
+  box-shadow: inset 0 0 0 1px rgba(14, 107, 168, 0.25);
+  overflow: hidden;
+}
+.vjs-md .vjs-email-addr {
+  padding: 2px 8px 2px 10px;
+  background-image: none;
+  color: var(--vjs-deep);
+  font-family: "Google Sans Medium", inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vjs-md .vjs-email-addr:hover {
+  background: #dcf1fb;
+  color: var(--vjs-deep);
+}
+.vjs-email-copy {
+  flex: none;
+  border: 0;
+  border-left: 1px solid rgba(14, 107, 168, 0.25);
+  background: transparent;
+  color: var(--vjs-signal);
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
+  min-width: 58px;
+  transition: background 0.15s, color 0.15s;
+}
+.vjs-email-copy:hover {
+  background: var(--vjs-signal);
+  color: #fff;
+}
+.vjs-email-copy.is-done {
+  background: #1f9d63;
+  color: #fff;
+}
+.vjs-email-copy:focus-visible,
+.vjs-md .vjs-email-addr:focus-visible {
+  outline: 2px solid var(--vjs-signal);
+  outline-offset: -2px;
+}
+
+/* Typing indicator */
+.vjs-typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+}
+.vjs-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vjs-signal);
+  animation: vjs-bounce 1.1s infinite ease-in-out;
+}
+.vjs-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.vjs-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes vjs-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* Suggestion chips */
+.vjs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 92%;
+}
+.vjs-chip {
+  border: 1px solid rgba(14, 107, 168, 0.35);
+  background: var(--vjs-paper);
+  color: var(--vjs-signal);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: left;
+  animation: vjs-rise 0.3s var(--vjs-ease) both;
+  transition: background 0.15s, color 0.15s, border-color 0.15s,
+    transform 0.2s var(--vjs-ease);
+}
+.vjs-chip:hover {
+  background: var(--vjs-signal);
+  border-color: var(--vjs-signal);
+  color: #fff;
+}
+.vjs-chip:active {
+  transform: scale(0.95);
+}
+.vjs-chip:focus-visible {
+  outline: 2px solid var(--vjs-signal);
+  outline-offset: 2px;
+}
+
+/* ── Input ────────────────────────────────────────────────────────────── */
+
+.vjs-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 12px;
+  padding: 6px 6px 6px 16px;
+  background: var(--vjs-paper);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--vjs-line);
+  transition: box-shadow 0.2s;
+}
+.vjs-input:focus-within {
+  box-shadow: 0 0 0 2px var(--vjs-signal);
+}
+.vjs-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--vjs-ink);
+}
+.vjs-input input::placeholder {
+  color: var(--vjs-muted);
+  opacity: 0.8;
+}
+.vjs-send {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vjs-signal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--vjs-ease), background 0.15s, opacity 0.15s;
+}
+.vjs-send svg {
+  width: 18px;
+  height: 18px;
+}
+.vjs-send:hover:not(:disabled) {
+  background: var(--vjs-deep);
+  transform: translateX(1px);
+}
+.vjs-send:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.vjs-send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.vjs-send:focus-visible {
+  outline: 2px solid var(--vjs-signal);
+  outline-offset: 2px;
+}
+
+/* ── Rich blocks ──────────────────────────────────────────────────────── */
+
+/* Timeline */
+.vjs-timeline {
+  list-style: none;
+  margin: 2px 0;
+  padding: 0 0 0 4px;
+  position: relative;
+}
+.vjs-timeline li {
+  position: relative;
+  padding: 0 0 12px 20px;
+  display: flex;
+  flex-direction: column;
+  animation: vjs-rise 0.35s var(--vjs-ease) both;
+}
+.vjs-timeline li:last-child {
+  padding-bottom: 0;
+}
+.vjs-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vjs-paper);
+  border: 2px solid var(--vjs-signal);
+}
+.vjs-timeline li:first-child::before {
+  background: var(--vjs-signal);
+}
+.vjs-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--vjs-sky);
+}
+.vjs-timeline-when {
+  font-size: 12px;
+  color: var(--vjs-muted);
+}
+.vjs-timeline-title {
+  font-family: "Google Sans Medium", inherit;
+  font-size: 14.5px;
+}
+.vjs-timeline-detail {
+  font-size: 13px;
+  color: var(--vjs-muted);
+  line-height: 1.45;
+}
+
+/* Stats */
+.vjs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+.vjs-stat {
+  background: var(--vjs-mist);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+.vjs-stat-value {
+  font-family: "Google Sans Bold", "Google Sans Medium", inherit;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--vjs-deep);
+  font-variant-numeric: tabular-nums;
+}
+.vjs-stat-label {
+  font-size: 12px;
+  color: var(--vjs-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* Bars */
+.vjs-bars {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vjs-bars figcaption {
+  font-family: "Google Sans Medium", inherit;
+  font-size: 13px;
+}
+.vjs-bar-row {
+  display: grid;
+  grid-template-columns: minmax(60px, 34%) 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.vjs-bar-label {
+  font-size: 12.5px;
+  color: var(--vjs-muted);
+  line-height: 1.3;
+}
+.vjs-bar-track {
+  height: 10px;
+  background: var(--vjs-mist);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.vjs-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--vjs-signal);
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vjs-bar-row:first-of-type .vjs-bar-fill {
+  background: var(--vjs-sky);
+}
+.vjs-bar-value {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: right;
+}
+
+/* Link cards */
+.vjs-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vjs-link-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--vjs-mist);
+  color: var(--vjs-ink);
+  text-decoration: none;
+  transition: background 0.15s, transform 0.2s var(--vjs-ease);
+}
+.vjs-link-card:hover {
+  background: #dcf1fb;
+  transform: translateX(2px);
+  text-decoration: none;
+  color: var(--vjs-ink);
+}
+.vjs-link-card:focus-visible {
+  outline: 2px solid var(--vjs-signal);
+  outline-offset: 2px;
+}
+.vjs-link-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--vjs-deep);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: "Google Sans Medium", inherit;
+  font-size: 14px;
+}
+.vjs-link-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.vjs-link-title {
+  font-family: "Google Sans Medium", inherit;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.vjs-link-note {
+  font-size: 12px;
+  color: var(--vjs-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vjs-link-ext {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--vjs-signal);
+  opacity: 0.7;
+}
+
+/* ── Small screens: full-height sheet ─────────────────────────────────── */
+
+@media (max-width: 560px) {
+  .vjs-panel {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    transform-origin: 50% 100%;
+    transform: translateY(40px);
+  }
+  .vjs-launcher {
+    right: 16px;
+    bottom: 16px;
+  }
+  .vjs-launcher.is-open {
+    display: none;
+  }
+  .vjs-bubble {
+    max-width: 90%;
+  }
+  .vjs-input input {
+    font-size: 16px;
+  } /* stops iOS zooming on focus */
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .vjs-launcher,
+  .vjs-panel,
+  .vjs-panel *,
+  .vjs-launcher * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -28,32 +28,6 @@
 .subTitle {
   color: #868e96;
 }
-.react-chatbot-kit-chat-container {
-  width: 90% !important; /* By default, use 90% of the screen width */
-  margin-left: auto !important;
-  margin-right: 0 !important;
-}
-
-/* When the screen width is 444px or more, use 400px width */
-@media screen and (min-width: 444px) {
-  .react-chatbot-kit-chat-container {
-    width: 400px !important;
-  }
-}
-
-/* Adjust the inner container if needed */
-.react-chatbot-kit-chat-inner-container {
-  width: auto;
-  max-width: 100%; /* This ensures it fills the parent container */
-}
-
-.react-chatbot-kit-chat-bot-message {
-  margin-left: 0px !important;
-  /* set variable width */
-  width: auto !important;
-  max-width: 90% !important;
-}
-
 /* Animations */
 @keyframes fade_down {
   0% {
