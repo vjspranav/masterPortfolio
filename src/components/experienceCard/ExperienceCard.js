@@ -130,8 +130,13 @@ class ExperienceCard extends Component {
                       }`}
                     >
                       <span className="exp-dot" aria-hidden="true" />
+                      <span className="exp-step-title">
+                        {step.title}
+                        {step.note && (
+                          <span className="exp-step-note">{step.note}</span>
+                        )}
+                      </span>
                       <span className="exp-step-date">{step.date}</span>
-                      <span className="exp-step-title">{step.title}</span>
                     </li>
                   ))}
                 </ol>

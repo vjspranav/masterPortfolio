@@ -348,78 +348,76 @@
   }
 }
 
-/* Role history inside a card (e.g. promotion), drawn as a small horizontal track */
+/* Role history inside a card (e.g. a promotion): a quiet horizontal track.
+   The line runs on past the current role and fades out, i.e. "ongoing". */
 .exp-timeline {
   text-align: left;
   list-style: none;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   padding: 14px 0 0;
   display: flex;
   border-top: 1px solid rgba(0, 28, 85, 0.08);
 }
 .exp-step {
   position: relative;
-  flex: 1;
+  flex: 0 0 auto;
+  width: 180px;
   display: flex;
   flex-direction: column;
-  padding-top: 22px;
-  min-width: 0;
+  padding-top: 20px;
 }
-/* track segment from this dot to the next one */
-.exp-step:not(:last-child)::after {
+.exp-step:last-child {
+  flex: 1 1 auto;
+}
+.exp-step::after {
   content: "";
   position: absolute;
-  top: 6px;
-  left: 14px;
+  top: 5px;
+  left: 12px;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--exp-accent), var(--exp-accent));
+  background: var(--exp-accent);
+  opacity: 0.3;
+}
+.exp-step:last-child::after {
+  background: linear-gradient(90deg, var(--exp-accent), transparent);
   opacity: 0.35;
 }
 .exp-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  box-sizing: border-box;
   background: var(--exp-bg);
   border: 2px solid var(--exp-accent);
-  box-sizing: border-box;
+  z-index: 1;
 }
 .exp-step.is-current .exp-dot {
   background: var(--exp-accent);
-  box-shadow: 0 0 0 4px rgba(14, 107, 168, 0.15);
-}
-.exp-step-date {
-  font-size: 13px;
-  color: var(--exp-muted);
-  font-family: "Google Sans Regular";
+  box-shadow: 0 0 0 3px rgba(14, 107, 168, 0.15);
 }
 .exp-step-title {
-  font-size: 15px;
-  color: var(--exp-text);
   font-family: "Google Sans Medium";
-  padding-right: 12px;
+  font-size: 14px;
+  color: var(--exp-text);
+}
+.exp-step-note {
+  margin-left: 6px;
+  font-family: "Google Sans Regular";
+  font-size: 12px;
+  color: var(--exp-muted);
+}
+.exp-step-date {
+  font-family: "Google Sans Regular";
+  font-size: 12.5px;
+  color: var(--exp-muted);
 }
 
 @media (max-width: 768px) {
-  .exp-timeline {
-    flex-direction: column;
-    gap: 14px;
-  }
   .exp-step {
-    padding: 0 0 0 26px;
-  }
-  .exp-step:not(:last-child)::after {
-    top: 16px;
-    left: 6px;
-    right: auto;
-    bottom: -14px;
-    width: 2px;
-    height: auto;
-  }
-  .exp-dot {
-    top: 2px;
+    width: 50%;
   }
 }

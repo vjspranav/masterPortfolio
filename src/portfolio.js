@@ -441,11 +441,11 @@ const experience = {
           company: "Apple",
           company_url: "https://www.apple.com/",
           logo_path: "apple_logo.png",
-          duration: "July 2024 - Present",
+          duration: "Jul 2024 – Present",
           location: "Hyderabad, India",
           timeline: [
-            { date: "Jul 2024", title: "Joined as Software Engineer, ICT 2" },
-            { date: "Oct 2026", title: "Promoted to Software Engineer, ICT 3" },
+            { date: "Jul 2024", title: "ICT 2", note: "Joined" },
+            { date: "Oct 2026", title: "ICT 3", note: "Promoted" },
           ],
           description:
             "I own a quote decisioning service that calculates delivery quotes for 200K+ products, shipping features end to end from design to production. I improved code health on a critical service (24% smaller footprint, unit test coverage from 0% to 85%), built the first AI-powered Keynote generator that was adopted org-wide, and mentor interns and junior engineers while driving team-wide AI tooling adoption.",
