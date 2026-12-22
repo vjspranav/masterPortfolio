@@ -347,3 +347,79 @@
     text-align: justify;
   }
 }
+
+/* Role history inside a card (e.g. promotion), drawn as a small horizontal track */
+.exp-timeline {
+  text-align: left;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  display: flex;
+  border-top: 1px solid rgba(0, 28, 85, 0.08);
+}
+.exp-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 22px;
+  min-width: 0;
+}
+/* track segment from this dot to the next one */
+.exp-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--exp-accent), var(--exp-accent));
+  opacity: 0.35;
+}
+.exp-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--exp-bg);
+  border: 2px solid var(--exp-accent);
+  box-sizing: border-box;
+}
+.exp-step.is-current .exp-dot {
+  background: var(--exp-accent);
+  box-shadow: 0 0 0 4px rgba(14, 107, 168, 0.15);
+}
+.exp-step-date {
+  font-size: 13px;
+  color: var(--exp-muted);
+  font-family: "Google Sans Regular";
+}
+.exp-step-title {
+  font-size: 15px;
+  color: var(--exp-text);
+  font-family: "Google Sans Medium";
+  padding-right: 12px;
+}
+
+@media (max-width: 768px) {
+  .exp-timeline {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .exp-step {
+    padding: 0 0 0 26px;
+  }
+  .exp-step:not(:last-child)::after {
+    top: 16px;
+    left: 6px;
+    right: auto;
+    bottom: -14px;
+    width: 2px;
+    height: auto;
+  }
+  .exp-dot {
+    top: 2px;
+  }
+}
