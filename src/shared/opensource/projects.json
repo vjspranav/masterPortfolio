@@ -44,7 +44,8 @@
       "id": "MDEwOlJlcG9zaXRvcnkyMjIwNjQwNjE=",
       "name": "Cinestream",
       "createdAt": "2022-10-20T18:24:46Z",
-      "url": "https://cinestream.vjspranav.dev",
+      "url": "https://github.com/vjspranav/CineStream",
+      "deprecated": "Demo retired",
       "description": "A microservice based architecture that allows pay per view streaming of movies from multiple OTT platforms",
       "isFork": false,
       "languages": [
@@ -94,7 +95,7 @@
       "id": "MDEwOlJlcG9zaXRvcnkyNzM2NTc2OTI=",
       "name": "Server Management Bot",
       "createdAt": "2021-05-11T19:53:25Z",
-      "url": "https://github.com/vjspranav/LinuxManagementBot_TGt",
+      "url": "https://github.com/vjspranav/LinuxManagementBot_TG",
       "description": "A telegram bot to manage your linux server and also handle Jenkins CI/CD",
       "isFork": false,
       "languages": [
@@ -190,7 +191,8 @@
       "id": "MDEwOlJlcG9zaXRvcnkyOTI5NTQxNzc=",
       "name": "QR Code Generator",
       "createdAt": "2023-04-16T18:24:46Z",
-      "url": "qrgen.live",
+      "url": "https://github.com/vjspranav/QRCodeGen",
+      "deprecated": "Demo retired",
       "description": "A QR code generator written in python and compiled to WASM to run in the browser",
       "isFork": false,
       "languages": [

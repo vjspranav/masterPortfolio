@@ -30,6 +30,14 @@ export default function GithubRepoCard({ repo, theme }) {
             <p className="repo-name" style={{ color: theme.text }}>
               {repo.name}
             </p>
+            {repo.deprecated && (
+              <span
+                className="repo-deprecated"
+                title="The live demo is no longer hosted; the card links to the source code."
+              >
+                {repo.deprecated}
+              </span>
+            )}
           </div>
           <p className="repo-description" style={{ color: theme.text }}>
             {repo.description}

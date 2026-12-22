@@ -120,3 +120,14 @@
     font-size: 14px;
   }
 }
+
+.repo-deprecated {
+  margin-left: 0.6rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #5b6b8c;
+  background: rgba(0, 28, 85, 0.08);
+}

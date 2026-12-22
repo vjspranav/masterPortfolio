@@ -72,12 +72,50 @@ const socialMediaLinks = [
 const skills = {
   data: [
     {
-      title: "StagOS",
+      title: "Production Services & AI Tooling at Apple",
+      fileName: "DataScienceImg",
+      skills: [
+        "⚡ Own a quote decisioning service that calculates delivery quotes for 200K+ products",
+        "⚡ Raised a critical service's unit test coverage from 0% to 85% and cut its footprint by 24%",
+        "⚡ Built the first AI-powered Keynote generator, adopted org-wide, and drive AI tooling adoption across the team",
+      ],
+      softwareSkills: [
+        {
+          skillName: "Java",
+          fontAwesomeClassname: "logos:java",
+          style: {},
+        },
+        {
+          skillName: "Spring",
+          fontAwesomeClassname: "logos:spring-icon",
+          style: {},
+        },
+        {
+          skillName: "Python",
+          fontAwesomeClassname: "logos:python",
+          style: {},
+        },
+        {
+          skillName: "JavaScript",
+          fontAwesomeClassname: "logos:javascript",
+          style: {},
+        },
+        {
+          skillName: "LLMs & agentic workflows",
+          fontAwesomeClassname: "mdi:robot-outline",
+          style: {
+            color: "#0E6BA8",
+          },
+        },
+      ],
+    },
+    {
+      title: "Android Platform (StagOS, 2018–2024)",
       fileName: "StagImg",
       skills: [
-        "⚡ Co-founded and led StagOS from 2018 to 2024",
-        "⚡ A custom Android OS built on AOSP, shipped to 14+ devices",
-        "⚡ 100,000+ downloads and a team of 13 maintainers",
+        "⚡ Co-founded and led StagOS, a custom Android OS built on AOSP",
+        "⚡ 100,000+ downloads across 14+ devices, with a team of 13 maintainers",
+        "⚡ Built the release pipeline end to end: Jenkins CI/CD, build signing and incremental OTA",
       ],
       softwareSkills: [
         {
