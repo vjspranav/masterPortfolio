@@ -61,11 +61,15 @@ class SkillSection extends Component {
                           >
                             {skillSentence.icon && (
                               <span
-                                className="iconify skills-text-icon"
-                                data-icon={skillSentence.icon}
-                                data-inline="false"
+                                className="skills-text-icon"
                                 aria-hidden="true"
-                              ></span>
+                              >
+                                <span
+                                  className="iconify"
+                                  data-icon={skillSentence.icon}
+                                  data-inline="false"
+                                ></span>
+                              </span>
                             )}
                             <span>{skillSentence.text || skillSentence}</span>
                           </p>
@@ -99,11 +103,15 @@ class SkillSection extends Component {
                           >
                             {skillSentence.icon && (
                               <span
-                                className="iconify skills-text-icon"
-                                data-icon={skillSentence.icon}
-                                data-inline="false"
+                                className="skills-text-icon"
                                 aria-hidden="true"
-                              ></span>
+                              >
+                                <span
+                                  className="iconify"
+                                  data-icon={skillSentence.icon}
+                                  data-inline="false"
+                                ></span>
+                              </span>
                             )}
                             <span>{skillSentence.text || skillSentence}</span>
                           </p>

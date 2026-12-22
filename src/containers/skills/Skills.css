@@ -17,18 +17,24 @@
   gap: 12px;
 }
 
-/* per-point line icon in a soft tinted tile */
-.skills-text-icon,
-.skills-text svg.iconify {
+/* per-point line icon, centred in a soft tinted tile */
+.skills-text-icon {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
-  padding: 5px;
-  margin-top: -2px;
+  margin-top: -1px;
   border-radius: 8px;
   color: #0e6ba8;
   background: rgba(14, 107, 168, 0.1);
-  box-sizing: border-box;
+}
+.skills-text-icon svg,
+.skills-text-icon .iconify {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .skills-text-div {
