@@ -443,16 +443,9 @@ const experience = {
           logo_path: "apple_logo.png",
           duration: "July 2024 - Present",
           location: "Hyderabad, India",
-          // Roles at this company, newest first (shown LinkedIn-style)
-          roles: [
-            {
-              title: "Software Engineer, ICT 3",
-              duration: "Oct 2026 – Present",
-            },
-            {
-              title: "Software Engineer, ICT 2",
-              duration: "Jul 2024 – Oct 2026",
-            },
+          timeline: [
+            { date: "Jul 2024", title: "Joined as Software Engineer, ICT 2" },
+            { date: "Oct 2026", title: "Promoted to Software Engineer, ICT 3" },
           ],
           description:
             "I own a quote decisioning service that calculates delivery quotes for 200K+ products, shipping features end to end from design to production. I improved code health on a critical service (24% smaller footprint, unit test coverage from 0% to 85%), built the first AI-powered Keynote generator that was adopted org-wide, and mentor interns and junior engineers while driving team-wide AI tooling adoption.",
