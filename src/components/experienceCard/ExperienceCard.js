@@ -8,6 +8,10 @@ class ExperienceCard extends Component {
     const index = this.props.index;
     const totalCards = this.props.totalCards;
     const theme = this.props.theme;
+    const roles =
+      experience["roles"] && experience["roles"].length > 0
+        ? experience["roles"]
+        : null;
     return (
       <div
         className="experience-list-item"
@@ -62,24 +66,43 @@ class ExperienceCard extends Component {
                 }}
               >
                 <div>
-                  <h3
-                    className="experience-card-title"
-                    style={{ color: theme.text }}
-                  >
-                    {experience["title"]}
-                  </h3>
-                  <p
-                    className="experience-card-company"
-                    style={{ color: theme.text }}
-                  >
-                    <a
-                      href={experience["company_url"]}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {roles ? (
+                    // Several roles at one company: the company is the heading
+                    <h3
+                      className="experience-card-title"
+                      style={{ color: theme.text }}
                     >
-                      {experience["company"]}
-                    </a>
-                  </p>
+                      <a
+                        href={experience["company_url"]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: theme.text, textDecoration: "none" }}
+                      >
+                        {experience["company"]}
+                      </a>
+                    </h3>
+                  ) : (
+                    <>
+                      <h3
+                        className="experience-card-title"
+                        style={{ color: theme.text }}
+                      >
+                        {experience["title"]}
+                      </h3>
+                      <p
+                        className="experience-card-company"
+                        style={{ color: theme.text }}
+                      >
+                        <a
+                          href={experience["company_url"]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {experience["company"]}
+                        </a>
+                      </p>
+                    </>
+                  )}
                 </div>
                 <div>
                   <div className="experience-card-heading-right">
@@ -98,6 +121,30 @@ class ExperienceCard extends Component {
                   </div>
                 </div>
               </div>
+              {roles && (
+                <ol
+                  className="exp-roles"
+                  aria-label={`Roles at ${experience["company"]}`}
+                  style={{
+                    "--exp-accent": theme.imageHighlight,
+                    "--exp-muted": theme.secondaryText,
+                    "--exp-text": theme.text,
+                    "--exp-bg": theme.body,
+                  }}
+                >
+                  {roles.map((role, i) => (
+                    <li
+                      key={role.title}
+                      className={`exp-role${i === 0 ? " is-current" : ""}`}
+                    >
+                      <span className="exp-dot" aria-hidden="true" />
+                      <span className="exp-role-title">{role.title}</span>
+                      <span className="exp-role-duration">{role.duration}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
               <div
                 style={{
                   display: "flex",
@@ -108,34 +155,6 @@ class ExperienceCard extends Component {
                 <div className="repo-description" />
                 {experience["description"]}
               </div>
-
-              {experience["timeline"] && experience["timeline"].length > 0 && (
-                <ol
-                  className="exp-timeline"
-                  aria-label="Role history"
-                  style={{
-                    "--exp-accent": theme.imageHighlight,
-                    "--exp-muted": theme.secondaryText,
-                    "--exp-text": theme.text,
-                    "--exp-bg": theme.body,
-                  }}
-                >
-                  {experience["timeline"].map((step, i) => (
-                    <li
-                      key={step.date}
-                      className={`exp-step${
-                        i === experience["timeline"].length - 1
-                          ? " is-current"
-                          : ""
-                      }`}
-                    >
-                      <span className="exp-dot" aria-hidden="true" />
-                      <span className="exp-step-date">{step.date}</span>
-                      <span className="exp-step-title">{step.title}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
             </div>
           </div>
         </Fade>

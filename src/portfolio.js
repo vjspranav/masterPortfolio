@@ -24,7 +24,7 @@ const greeting = {
   nickname: "vjspranav",
   // and loves to teach
   subTitle:
-    "Software engineer at Apple, building production services and the AI tooling my team relies on. Before that, I spent six years building StagOS, an open-source Android OS used by 100,000+ people, and I still love open source and sharing what I learn.",
+    "Software engineer at Apple, building production services and AI tooling. I'm deeply passionate about Free and Open Source Software (FOSS) and dedicated to crafting FOSS solutions, including StagOS, my Android-based OS. I'm eager to share my knowledge and empower others in the FOSS and open-source community.",
   resumeLink: "https://vjspranav.dev/Resume.pdf",
   portfolio_repository: "https://github.com/vjspranav/masterPortfolio",
   githubProfile: "https://github.com/vjspranav",
@@ -443,9 +443,16 @@ const experience = {
           logo_path: "apple_logo.png",
           duration: "July 2024 - Present",
           location: "Hyderabad, India",
-          timeline: [
-            { date: "Jul 2024", title: "Joined as Software Engineer, ICT 2" },
-            { date: "Oct 2026", title: "Promoted to Software Engineer, ICT 3" },
+          // Roles at this company, newest first (shown LinkedIn-style)
+          roles: [
+            {
+              title: "Software Engineer, ICT 3",
+              duration: "Oct 2026 – Present",
+            },
+            {
+              title: "Software Engineer, ICT 2",
+              duration: "Jul 2024 – Oct 2026",
+            },
           ],
           description:
             "I own a quote decisioning service that calculates delivery quotes for 200K+ products, shipping features end to end from design to production. I improved code health on a critical service (24% smaller footprint, unit test coverage from 0% to 85%), built the first AI-powered Keynote generator that was adopted org-wide, and mentor interns and junior engineers while driving team-wide AI tooling adoption.",
