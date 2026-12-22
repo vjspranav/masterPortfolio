@@ -12,6 +12,20 @@
 
 .skills-text {
   font-size: 20px;
+  position: relative;
+  padding-left: 22px;
+}
+
+/* simple dot bullet in the theme's accent colour */
+.skills-text::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0e6ba8;
 }
 
 .skills-text-div {

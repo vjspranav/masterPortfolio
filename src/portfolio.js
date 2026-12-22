@@ -72,12 +72,12 @@ const socialMediaLinks = [
 const skills = {
   data: [
     {
-      title: "Production Services & AI Tooling at Apple",
+      title: "Backend & AI Tooling",
       fileName: "DataScienceImg",
       skills: [
-        "⚡ Own a quote decisioning service that calculates delivery quotes for 200K+ products",
-        "⚡ Raised a critical service's unit test coverage from 0% to 85% and cut its footprint by 24%",
-        "⚡ Built the first AI-powered Keynote generator, adopted org-wide, and drive AI tooling adoption across the team",
+        "Own a quote decisioning service at Apple that calculates delivery quotes for 200K+ products",
+        "Raised a critical service's unit test coverage from 0% to 85% and cut its footprint by 24%",
+        "Built the first AI-powered Keynote generator, adopted org-wide, and drive AI tooling adoption across the team",
       ],
       softwareSkills: [
         {
@@ -110,12 +110,12 @@ const skills = {
       ],
     },
     {
-      title: "Android Platform (StagOS, 2018–2024)",
+      title: "Android Platform",
       fileName: "StagImg",
       skills: [
-        "⚡ Co-founded and led StagOS, a custom Android OS built on AOSP",
-        "⚡ 100,000+ downloads across 14+ devices, with a team of 13 maintainers",
-        "⚡ Built the release pipeline end to end: Jenkins CI/CD, build signing and incremental OTA",
+        "Co-founded and led StagOS (2018–2024), a custom Android OS built on AOSP",
+        "100,000+ downloads across 14+ devices, with a team of 13 maintainers",
+        "Built the release pipeline end to end: Jenkins CI/CD, build signing and incremental OTA",
       ],
       softwareSkills: [
         {
@@ -179,9 +179,9 @@ const skills = {
       title: "Full Stack Development",
       fileName: "FullStackImg",
       skills: [
-        "⚡ Building responsive website front end using React",
-        "⚡ Creating application backend in Node, Express & Flask",
-        "⚡ Experience with SQL and NoSQL databases",
+        "Building responsive website front end using React",
+        "Creating application backend in Node, Express & Flask",
+        "Experience with SQL and NoSQL databases",
       ],
       softwareSkills: [
         {
@@ -240,10 +240,10 @@ const skills = {
       title: "Cloud Infra-Architecture",
       fileName: "CloudInfraImg",
       skills: [
-        "⚡ Experience working on multiple cloud platforms",
-        "⚡ Hosting and maintaining websites on virtual machine instances along with integration of databases",
-        "⚡ Setting up streaming jobs from DB to Server or vice-versa on GCP and AWS",
-        "⚡ Experience with serverless architecture",
+        "Experience working on multiple cloud platforms",
+        "Hosting and maintaining websites on virtual machine instances along with integration of databases",
+        "Setting up streaming jobs from DB to Server or vice-versa on GCP and AWS",
+        "Experience with serverless architecture",
       ],
       softwareSkills: [
         {
@@ -296,9 +296,9 @@ const skills = {
       title: "Research and Development",
       fileName: "ResearchImg",
       skills: [
-        "⚡ Researching Interoperability in IOT following oneM2M standards",
-        "⚡ Worked on compilers and OS",
-        "⚡ Functional Programming",
+        "Researching Interoperability in IOT following oneM2M standards",
+        "Worked on compilers and OS",
+        "Functional Programming",
       ],
       softwareSkills: [
         {
