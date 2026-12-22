@@ -72,12 +72,24 @@ const socialMediaLinks = [
 const skills = {
   data: [
     {
-      title: "Backend & AI Tooling",
+      title: "Backend & AI at Apple",
       fileName: "DataScienceImg",
       skills: [
-        "Own a quote decisioning service at Apple that calculates delivery quotes for 200K+ products",
-        "Raised a critical service's unit test coverage from 0% to 85% and cut its footprint by 24%",
-        "Built the first AI-powered Keynote generator, adopted org-wide, and drive AI tooling adoption across the team",
+        {
+          icon: "tabler:server-2",
+          text:
+            "Own a quote decisioning service at Apple that calculates delivery quotes for 200K+ products",
+        },
+        {
+          icon: "tabler:shield-check",
+          text:
+            "Raised a critical service's unit test coverage from 0% to 85% and cut its footprint by 24%",
+        },
+        {
+          icon: "tabler:sparkles",
+          text:
+            "Built the first AI-powered Keynote generator, adopted org-wide, and drive AI tooling adoption across the team",
+        },
       ],
       softwareSkills: [
         {
@@ -110,12 +122,24 @@ const skills = {
       ],
     },
     {
-      title: "Android Platform",
+      title: "Android OS",
       fileName: "StagImg",
       skills: [
-        "Co-founded and led StagOS (2018–2024), a custom Android OS built on AOSP",
-        "100,000+ downloads across 14+ devices, with a team of 13 maintainers",
-        "Built the release pipeline end to end: Jenkins CI/CD, build signing and incremental OTA",
+        {
+          icon: "tabler:brand-android",
+          text:
+            "Co-founded and led StagOS (2018–2024), a custom Android OS built on AOSP",
+        },
+        {
+          icon: "tabler:download",
+          text:
+            "100,000+ downloads across 14+ devices, with a team of 13 maintainers",
+        },
+        {
+          icon: "tabler:rocket",
+          text:
+            "Built the release pipeline end to end: Jenkins CI/CD, build signing and incremental OTA",
+        },
       ],
       softwareSkills: [
         {
@@ -179,9 +203,18 @@ const skills = {
       title: "Full Stack Development",
       fileName: "FullStackImg",
       skills: [
-        "Building responsive website front end using React",
-        "Creating application backend in Node, Express & Flask",
-        "Experience with SQL and NoSQL databases",
+        {
+          icon: "tabler:layout",
+          text: "Building responsive website front end using React",
+        },
+        {
+          icon: "tabler:api",
+          text: "Creating application backend in Node, Express & Flask",
+        },
+        {
+          icon: "tabler:database",
+          text: "Experience with SQL and NoSQL databases",
+        },
       ],
       softwareSkills: [
         {
@@ -240,10 +273,24 @@ const skills = {
       title: "Cloud Infra-Architecture",
       fileName: "CloudInfraImg",
       skills: [
-        "Experience working on multiple cloud platforms",
-        "Hosting and maintaining websites on virtual machine instances along with integration of databases",
-        "Setting up streaming jobs from DB to Server or vice-versa on GCP and AWS",
-        "Experience with serverless architecture",
+        {
+          icon: "tabler:cloud",
+          text: "Experience working on multiple cloud platforms",
+        },
+        {
+          icon: "tabler:server",
+          text:
+            "Hosting and maintaining websites on virtual machine instances along with integration of databases",
+        },
+        {
+          icon: "tabler:arrows-exchange",
+          text:
+            "Setting up streaming jobs from DB to Server or vice-versa on GCP and AWS",
+        },
+        {
+          icon: "tabler:lambda",
+          text: "Experience with serverless architecture",
+        },
       ],
       softwareSkills: [
         {
@@ -296,9 +343,13 @@ const skills = {
       title: "Research and Development",
       fileName: "ResearchImg",
       skills: [
-        "Researching Interoperability in IOT following oneM2M standards",
-        "Worked on compilers and OS",
-        "Functional Programming",
+        {
+          icon: "tabler:network",
+          text:
+            "Researching Interoperability in IOT following oneM2M standards",
+        },
+        { icon: "tabler:cpu", text: "Worked on compilers and OS" },
+        { icon: "tabler:math-function", text: "Functional Programming" },
       ],
       softwareSkills: [
         {

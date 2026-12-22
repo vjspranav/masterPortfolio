@@ -55,10 +55,19 @@ class SkillSection extends Component {
                       {skill.skills.map((skillSentence) => {
                         return (
                           <p
+                            key={skillSentence.text || skillSentence}
                             className="subTitle skills-text"
                             style={{ color: theme.secondaryText }}
                           >
-                            {skillSentence}
+                            {skillSentence.icon && (
+                              <span
+                                className="iconify skills-text-icon"
+                                data-icon={skillSentence.icon}
+                                data-inline="false"
+                                aria-hidden="true"
+                              ></span>
+                            )}
+                            <span>{skillSentence.text || skillSentence}</span>
                           </p>
                         );
                       })}
@@ -84,10 +93,19 @@ class SkillSection extends Component {
                       {skill.skills.map((skillSentence) => {
                         return (
                           <p
+                            key={skillSentence.text || skillSentence}
                             className="subTitle skills-text"
                             style={{ color: theme.secondaryText }}
                           >
-                            {skillSentence}
+                            {skillSentence.icon && (
+                              <span
+                                className="iconify skills-text-icon"
+                                data-icon={skillSentence.icon}
+                                data-inline="false"
+                                aria-hidden="true"
+                              ></span>
+                            )}
+                            <span>{skillSentence.text || skillSentence}</span>
                           </p>
                         );
                       })}
